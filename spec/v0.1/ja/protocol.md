@@ -66,6 +66,35 @@ Agent → [AMP Provider] → Memory Store
                           [Tools via MCP]
 ```
 
+### 1.4 AKARI OS における位置付け
+
+AMP は AKARI OS の 5 層アーキテクチャにおける **Memory Layer（記憶層）** プロトコルである：
+
+```
+┌─────────────────────────────────────────────┐
+│ アプリ層（Module）                            │
+│   Writer / Video / Publishing Modules / ...  │
+├─────────────────────────────────────────────┤
+│ Shell（器）— UI chrome、Module の実行場       │
+├─────────────────────────────────────────────┤
+│ Agent Runtime — Reference Agents (7) + α     │
+│   （reference defaults；アプリが独自 agent を  │
+│    連れてくることもできる）                    │
+├─────────────────────────────────────────────┤
+│ Memory Layer  ← AMP はここ                   │
+│   Pool（Knowledge Store）+ AMP（本仕様）      │
+├─────────────────────────────────────────────┤
+│ Semantic Layer — M2C + ACE                   │
+├─────────────────────────────────────────────┤
+│ Protocol Suite — MCP / M2C / AMP / ACE       │
+└─────────────────────────────────────────────┘
+```
+
+AKARI エージェントはすべての状態を Memory Layer（Pool + AMP）にのみ書き込む。
+Agent Runtime は揮発性であり、状態はここだけに永続化される。
+
+> エコシステム全体の文脈: [AKARI VISION](https://github.com/Akari-OS/.github)
+
 ---
 
 ## 2. Memory Type System

@@ -5,12 +5,22 @@
 AIエージェントの記憶管理を標準化するオープンプロトコル。
 MCPがツール呼び出しを標準化したように、AMPは記憶の保存・検索・共有・忘却を標準化する。
 
+AKARI OS アーキテクチャにおいて、AMP は **Memory Layer**（記憶層）の中核プロトコルとして位置付けられる。
+Pool（素材 Knowledge Store）と並んで、AKARI Core 基盤の永続層を構成する。
+
+```
+AKARI Core 基盤
+  ├─ Shell（器）
+  ├─ Agent Runtime（7 Reference Agents + Module-supplied Agents）
+  ├─ Memory Layer  ← AMP はここ（Pool と並ぶ記憶の標準規格）
+  ├─ Semantic Layer（M2C + ACE）
+  └─ Protocol Suite（MCP / M2C / AMP / ACE）
+```
+
 ## 関連プロジェクト
 
-| プロジェクト | パス | 関係 |
-|------------|------|------|
-| **M2C** | `~/_project/PJ26c19_M2C` | メディア→コンテキスト変換プロトコル（AMPの入力側） |
-| **AKARI Desktop** | `~/_project/PJ26c12_IndieBase` | AMP最初の実装先（MSP → AMP） |
+> 全リポの一覧・依存関係は **[akari-os/MAP.md](../akari-os/akari-os/MAP.md)** を参照。
+> AMP は AKARI Protocol Suite の一部として、Memory Layer を担う。
 
 ## 技術スタック
 
